@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clipnote Go</title>
+<meta name="description" content="Save screenshots, reels and post links as notes on your phone, offline. Share to Google Keep or send to Clipnote for Claude to read.">
+<meta name="theme-color" content="#1a1817">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/icon-192.png" alt="" width="32" height="32">Clipnote Go</div>
+  <div class="row">
+    <span class="net" id="net">Offline</span>
+    <button class="btn ghost sm" id="install" type="button" hidden>Install</button>
+    <button class="btn ghost sm" id="openSet" type="button" aria-label="Settings">Settings</button>
+  </div>
+</header>
+
+<main>
+  <section class="cap">
+    <h1>Save it now, sort it later</h1>
+    <p class="lead">Share a post from Instagram straight to Clipnote Go, or add a screenshot here. Text is read on your phone, even offline.</p>
+    <form id="capForm" autocomplete="off">
+      <label class="pick" for="file">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="6" width="16" height="20" rx="4" fill="none" stroke="#0d7680" stroke-width="2.2"/><rect x="10" y="3" width="16" height="20" rx="4" fill="#fff" stroke="#990f3d" stroke-width="2.2"/><path d="M18 10v6M15 13h6" stroke="#990f3d" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span><strong>Add screenshots or a clip</strong><small>Several at once is fine</small></span>
+      </label>
+      <input type="file" id="file" accept="image/*,video/*" multiple hidden>
+      <div class="thumbs" id="thumbs"></div>
+      <input class="in" id="link" type="url" inputmode="url" placeholder="Paste a post link (optional)" aria-label="Post link">
+      <input class="in" id="hint" type="text" placeholder="Why are you saving this? (optional)" aria-label="Why are you saving this">
+      <div class="row between">
+        <label class="chk"><input type="checkbox" id="merge" checked> One note from all files</label>
+        <button class="btn" id="go" type="submit" disabled>Save note</button>
+      </div>
+      <div class="prog" id="prog" hidden><div class="bar"><i id="progBar"></i></div><span id="progTxt">Reading text…</span></div>
+    </form>
+  </section>
+
+  <section class="send" id="send" hidden>
+    <div><strong id="sendCount"></strong><span>Claude writes proper titles, summaries and to-dos once they're in Clipnote.</span></div>
+    <button class="btn" id="openSend" type="button">Send to Clipnote</button>
+  </section>
+
+  <section class="list">
+    <div class="row between"><h2>Notes <small id="count"></small></h2></div>
+    <input class="in" id="q" type="search" placeholder="Search notes" aria-label="Search notes">
+    <div class="chips" id="chips"></div>
+    <div id="notes"></div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dh">
+    <button class="btn ghost sm" id="dClose" type="button">Back</button>
+    <div class="row"><button class="btn sm" id="dKeep" type="button">Share to Keep</button><button class="btn ghost sm" id="dCopy" type="button">Copy</button></div>
+  </div>
+  <div class="dbody">
+    <div class="gal" id="dGal"></div>
+    <p class="state" id="dState"></p>
+    <textarea id="dTitle" rows="2" aria-label="Title"></textarea>
+    <p class="date" id="dDate"></p>
+    <div class="kv">
+      <label>Author<input class="in" id="dAuthor"></label>
+      <label>Purpose<select class="in" id="dPurpose"></select></label>
+    </div>
+    <div id="dSum"></div>
+    <div id="dActs"></div>
+    <p class="src" id="dSrc"></p>
+    <label class="f" for="dMine">My notes</label>
+    <textarea class="in" id="dMine" rows="3" placeholder="Add your own thoughts…"></textarea>
+    <details><summary>Text read from the post</summary><pre id="dRaw"></pre></details>
+    <button class="btn ghost danger" id="dDel" type="button">Delete note</button>
+  </div>
+</dialog>
+
+<dialog id="sendDlg" aria-labelledby="sendTitle">
+  <div class="dh"><h2 id="sendTitle">Send to Clipnote</h2><button class="btn ghost sm" id="sendClose" type="button">Close</button></div>
+  <div class="dbody">
+    <ol class="steps">
+      <li><b>Save the file.</b> <span id="sendWhat"></span>
+        <div class="row" style="margin-top:8px"><button class="btn" id="sendShare" type="button">Share file</button><a class="btn ghost" id="sendDl" download>Download file</a></div></li>
+      <li><b>Open Clipnote</b> in Claude, then Settings → <i>Restore from file</i> and pick the file.
+        <div style="margin-top:8px"><a class="btn ghost" href="https://claude.ai/artifact/7XiogGh6TJGaXNLYQrntDM" target="_blank" rel="noopener">Open Clipnote</a></div></li>
+      <li><b>Tap “Process now”</b> in Clipnote. Claude reads each note on your Claude plan, with no extra cost.</li>
+    </ol>
+    <label class="chk"><input type="checkbox" id="sendMark" checked> Mark these notes as sent once the file is saved</label>
+  </div>
+</dialog>
+
+<dialog id="setDlg" aria-labelledby="setTitle">
+  <div class="dh"><h2 id="setTitle">Settings</h2><button class="btn ghost sm" id="setClose" type="button">Done</button></div>
+  <div class="dbody">
+    <label class="chk"><input type="checkbox" id="sHindi"> Also read Hindi text (downloads 1.4 MB once)</label>
+    <p class="note">Notes, images and text reading all stay on this phone. Nothing is uploaded until you send a file to Clipnote yourself.</p>
+    <button class="btn ghost" id="sClearSent" type="button">Delete notes already sent to Clipnote</button>
+    <p class="note" id="sStatus" role="status"></p>
+    <p class="note">Install on Android: Chrome menu → <b>Add to Home screen</b> (or <b>Install app</b>). After that, Clipnote Go appears in the Share menu of Instagram and Gallery.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="idb.js"></script>
+<script src="vendor/tesseract.min.js"></script>
+<script src="extract.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
