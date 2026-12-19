@@ -1,6 +1,8 @@
 # Clipnote Go
 
-A phone app for saving screenshots, reels and post links as notes, offline. It's the phone companion to Clipnote, which runs inside Claude.
+A phone app for saving screenshots, reels and post links as notes, offline.
+
+**Open it:** https://alifs-hub.github.io/clipnote-go/ It's the phone companion to Clipnote, which runs inside Claude.
 
 - **Share from Instagram, Gallery or any app:** after you install it, Clipnote Go appears in Android's Share menu.
 - **Works offline:** text is read on the phone with Tesseract. Notes and images stay on the phone.
