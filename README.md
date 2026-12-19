@@ -13,6 +13,11 @@ A phone app for saving screenshots, reels and post links as notes, offline. It's
 2. Chrome menu → **Install app** (or **Add to Home screen**).
 3. In Instagram, tap **Share** on a post and pick **Clipnote Go**.
 
+## iPhone
+iPhone doesn't let web apps join the Share menu. On iPhone:
+- **Best:** use Clipnote inside the Claude iPhone app and add screenshots there. Claude reads them straight away.
+- **Backup:** use Clipnote Go in Safari, with an iOS Shortcut ("Save to Clipnote Go") that sends Instagram links to `…/clipnote-go/?link=<link>`. Setup steps are in the app under Settings.
+
 ## How it's built
 Plain HTML, CSS and JavaScript. There is no build step and no server.
 

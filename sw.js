@@ -1,5 +1,5 @@
 // Clipnote Go service worker: offline app shell + Android share target.
-const VERSION = "go-v1";
+const VERSION = "go-v2";
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "idb.js", "extract.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png",

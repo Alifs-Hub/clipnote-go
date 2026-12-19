@@ -42,6 +42,12 @@
     </form>
   </section>
 
+  <section class="ios" id="ios" hidden>
+    <strong>On iPhone, use Clipnote in the Claude app</strong>
+    <span>Open Clipnote in the Claude app and add screenshots there: Claude reads them straight away. Use Clipnote Go for saving offline, or with the Shortcut for Instagram links.</span>
+    <div class="row"><a class="btn" href="https://claude.ai/artifact/7XiogGh6TJGaXNLYQrntDM" target="_blank" rel="noopener">Open Clipnote</a><button class="btn ghost" id="iosShortcut" type="button">Set up the Shortcut</button><button class="btn ghost" id="iosHide" type="button">Hide</button></div>
+  </section>
+
   <section class="send" id="send" hidden>
     <div><strong id="sendCount"></strong><span>Claude writes proper titles, summaries and to-dos once they're in Clipnote.</span></div>
     <button class="btn" id="openSend" type="button">Send to Clipnote</button>
@@ -101,6 +107,19 @@
     <button class="btn ghost" id="sClearSent" type="button">Delete notes already sent to Clipnote</button>
     <p class="note" id="sStatus" role="status"></p>
     <p class="note">Install on Android: Chrome menu → <b>Add to Home screen</b> (or <b>Install app</b>). After that, Clipnote Go appears in the Share menu of Instagram and Gallery.</p>
+    <details id="shortcutHelp">
+      <summary>iPhone: share Instagram links with a Shortcut</summary>
+      <p class="note">iPhone doesn't let web apps join the Share menu, so a Shortcut does it. Build it once in the Shortcuts app:</p>
+      <ol class="steps sc">
+        <li>Open <b>Shortcuts</b>, tap <b>+</b>, and name it <b>Save to Clipnote Go</b>.</li>
+        <li>Tap the <b>ⓘ</b> (Details) button, turn on <b>Show in Share Sheet</b>, and set it to receive <b>URLs</b> and <b>Text</b>.</li>
+        <li>Add the action <b>Get URLs from Input</b>.</li>
+        <li>Add the action <b>URL Encode</b>, so it encodes the URLs from the step before.</li>
+        <li>Add the action <b>Open URLs</b> with this address, then put the <b>URL Encoded Text</b> variable at the end:
+          <code id="scUrl"></code> <button class="btn ghost sm" id="scCopy" type="button">Copy address</button></li>
+      </ol>
+      <p class="note">Now in Instagram tap <b>Share → Save to Clipnote Go</b>. The link opens in Safari and is saved there. Use Clipnote Go as a Safari bookmark rather than a Home Screen icon, because iPhone keeps their notes separate. A link alone can't be read by Claude, so also add a screenshot when you can.</p>
+    </details>
   </div>
 </dialog>
 

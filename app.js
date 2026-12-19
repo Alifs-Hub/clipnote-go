@@ -63,7 +63,7 @@ async function capture({ files: fs, link, hint, merge, source }) {
     const site = gs.author.platform || (link ? new URL(link).hostname.replace(/^www\./, "") : "");
     const n = {
       id: uid("go-"), created: now, kind, duration, media, link, hint, source: source || "app",
-      title: gs.title || (site ? `${site} ${kind === "video" ? "clip" : "post"} saved ${fmtDate(now)}` : `${kind === "video" ? "Clip" : "Screenshot"} saved ${fmtDate(now)}`),
+      title: gs.title || (site ? `${site} ${kind === "video" ? "clip" : /\/reels?\//.test(link) ? "reel" : "post"} saved ${fmtDate(now)}` : `${kind === "video" ? "Clip" : "Screenshot"} saved ${fmtDate(now)}`),
       author: gs.author, purpose: gs.purpose, summary: gs.summary, actionItems: gs.actionItems,
       extractedText: gs.extractedText, mentions: gs.mentions, mine: "", sent: false
     };
@@ -247,6 +247,34 @@ $("install").addEventListener("click", async () => { if (!installEvt) return; in
 function net() { const on = navigator.onLine; $("net").textContent = on ? "Online" : "Offline"; $("net").className = "net" + (on ? " on" : ""); }
 addEventListener("online", net); addEventListener("offline", net); net();
 
+/* ---------- iPhone ---------- */
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const SC_BASE = new URL("./?link=", location.href).href;
+$("scUrl").textContent = SC_BASE;
+$("scCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(SC_BASE); toast("Address copied"); } catch { toast("Copy was blocked. Select the address and copy it."); } });
+if (isIOS) {
+  document.querySelector(".lead").textContent = "Add screenshots or screen recordings here. Text is read on your phone, even offline.";
+  document.querySelector("main").prepend($("ios"));
+  if (localStorage.getItem("clipnote-go.iosHidden") !== "1") $("ios").hidden = false;
+}
+$("iosHide").addEventListener("click", () => { $("ios").hidden = true; try { localStorage.setItem("clipnote-go.iosHidden", "1"); } catch {} });
+$("iosShortcut").addEventListener("click", () => { $("setDlg").showModal(); $("shortcutHelp").open = true; });
+
+// Links handed over by the iPhone Shortcut (or any ?link= address).
+async function takeParams() {
+  const qp = new URLSearchParams(location.search);
+  const raw = qp.get("link") || qp.get("text") || "";
+  if (!raw) return;
+  const link = (raw.match(/https:\/\/\S+/) || [""])[0];
+  const hint = (qp.get("note") || raw.replace(link, "")).replace(/\s+/g, " ").trim().slice(0, 120);
+  history.replaceState(null, "", location.pathname);
+  if (link && notes.some(n => n.link === link && Date.now() - n.created < 5 * 60e3)) return toast("Already saved");
+  busy = true;
+  try { const made = await capture({ files: [], link, hint, merge: true, source: "shortcut" }); toast("Link saved. Add a screenshot so Claude can read it."); if (made[0]) openNote(made[0].id); }
+  catch { toast("Couldn't save that link"); }
+  busy = false; drawThumbs();
+}
+
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-load().then(render).then(takeInbox);
+load().then(render).then(takeParams).then(takeInbox);
 }
