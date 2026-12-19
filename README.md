@@ -1,0 +1,1 @@
+# clipnote-go
